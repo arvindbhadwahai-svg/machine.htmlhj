@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive HTML Presentation</title>
+    <title>Machine Learning Presentation</title>
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
+            --primary: #0ea5e9;
+            --primary-hover: #0284c7;
             --bg-color: #0f172a;
             --text-light: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.05);
         }
 
         body, html {
@@ -47,6 +48,7 @@
             pointer-events: none;
             padding: 2rem;
             box-sizing: border-box;
+            text-align: center;
         }
 
         .slide.active {
@@ -56,16 +58,18 @@
         }
 
         /* Typography */
-        h1 { font-size: 4rem; margin-bottom: 1rem; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        h2 { font-size: 2.5rem; color: #818cf8; margin-bottom: 1.5rem; }
-        p { font-size: 1.2rem; max-width: 800px; line-height: 1.6; text-align: center; }
+        h1 { font-size: 4.5rem; margin-bottom: 1rem; color: #38bdf8; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { font-size: 2.5rem; color: #7dd3fc; margin-bottom: 1.5rem; }
+        p { font-size: 1.3rem; max-width: 800px; line-height: 1.6; }
+        
+        .highlight { color: #38bdf8; font-weight: bold; }
 
-        /* Interactive Elements */
+        /* Buttons */
         .btn {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 15px 35px;
             font-size: 1.2rem;
             border-radius: 30px;
             cursor: pointer;
@@ -76,53 +80,64 @@
         .btn:hover {
             background: var(--primary-hover);
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4);
         }
 
-        /* Interactive Grid Cards */
+        /* Interactive Cards */
         .card-grid {
             display: flex;
-            gap: 20px;
+            gap: 25px;
             margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--card-bg);
             padding: 2rem;
             border-radius: 15px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.3s;
             cursor: pointer;
-            width: 250px;
+            width: 280px;
+            text-align: left;
         }
+
+        .card h3 { margin-top: 0; color: #38bdf8; font-size: 1.5rem; }
+        .card p { font-size: 1rem; margin-bottom: 0; }
 
         .card:hover {
             background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-10px) rotate(2deg);
-            border-color: #818cf8;
+            transform: translateY(-10px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
         }
 
-        /* Clickable Quiz Element */
+        /* Quiz Box */
         .quiz-box {
             background: #1e293b;
-            padding: 2rem;
+            padding: 2.5rem;
             border-radius: 15px;
             text-align: center;
+            border: 1px solid #334155;
+            margin-top: 1rem;
         }
 
         .quiz-btn {
             margin: 10px;
             background: transparent;
-            border: 2px solid #818cf8;
+            border: 2px solid #38bdf8;
             color: white;
-            padding: 10px 20px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
             border-radius: 8px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        .quiz-btn.correct { background: #10b981; border-color: #10b981; }
-        .quiz-btn.wrong { background: #ef4444; border-color: #ef4444; }
+        .quiz-btn:hover { background: rgba(56, 189, 248, 0.1); }
+        .quiz-btn.correct { background: #10b981; border-color: #10b981; color: white; }
+        .quiz-btn.wrong { background: #ef4444; border-color: #ef4444; color: white; }
 
         /* Navigation Controls */
         .controls {
@@ -157,16 +172,17 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 5px;
+            height: 6px;
             background: rgba(255, 255, 255, 0.1);
             z-index: 100;
         }
 
         .progress-bar {
             height: 100%;
-            background: #818cf8;
+            background: #38bdf8;
             width: 0%;
             transition: width 0.4s ease;
+            box-shadow: 0 0 10px #38bdf8;
         }
     </style>
 </head>
@@ -180,53 +196,83 @@
         
         <!-- Slide 1: Title -->
         <div class="slide active">
-            <h1>Welcome to the Future</h1>
-            <p>An interactive HTML presentation built entirely with web technologies.</p>
-            <button class="btn" onclick="nextSlide()">Start Exploring</button>
+            <h1>Machine Learning</h1>
+            <p>Teaching computers to learn from data, without being explicitly programmed.</p>
+            <button class="btn" onclick="nextSlide()">Begin Presentation</button>
         </div>
 
-        <!-- Slide 2: Hover Interactions -->
+        <!-- Slide 2: What is it? -->
         <div class="slide">
-            <h2>Interactive Elements</h2>
-            <p>Hover over the cards below to see the CSS transitions in action.</p>
+            <h2>The Core Concept</h2>
+            <p>In traditional programming, you input <strong>data</strong> and <strong>rules</strong> to get <strong>answers</strong>.</p>
+            <p>In Machine Learning, you input <strong>data</strong> and <strong>answers</strong> to let the computer figure out the <span class="highlight">rules</span>.</p>
+            <br>
+            <img src="https://api.iconify.design/carbon:machine-learning-model.svg?color=%2338bdf8" width="120" height="120" alt="ML Icon">
+        </div>
+
+        <!-- Slide 3: Types of ML -->
+        <div class="slide">
+            <h2>3 Main Types of Learning</h2>
+            <p>Hover over the cards to explore the different approaches to AI.</p>
             <div class="card-grid">
                 <div class="card">
-                    <h3>Fast ⚡</h3>
-                    <p>No heavy software required. Runs natively in your browser.</p>
+                    <h3>🎯 Supervised</h3>
+                    <p>The model learns from labeled data. (e.g., showing the computer 1,000 pictures labeled "cat").</p>
                 </div>
                 <div class="card">
-                    <h3>Customizable 🎨</h3>
-                    <p>Change colors, animations, and layouts using standard CSS.</p>
+                    <h3>🧩 Unsupervised</h3>
+                    <p>The model looks for hidden patterns in unlabeled data. (e.g., grouping customers by buying habits).</p>
                 </div>
                 <div class="card">
-                    <h3>Portable 🌍</h3>
-                    <p>Share a single HTML file via email, Slack, or host it anywhere.</p>
+                    <h3>🎮 Reinforcement</h3>
+                    <p>The model learns by trial and error, getting rewards for correct actions. (e.g., training a robot to walk).</p>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 3: JavaScript Logic (Quiz) -->
+        <!-- Slide 4: Applications -->
         <div class="slide">
-            <h2>Live Interactions</h2>
-            <p>You can embed actual logic right into your slides.</p>
+            <h2>Real-World Applications</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📱 Recommendation Systems</h3>
+                    <p>Netflix and Spotify predicting what you want to watch or hear next.</p>
+                </div>
+                <div class="card">
+                    <h3>🚗 Autonomous Vehicles</h3>
+                    <p>Self-driving cars using computer vision to navigate roads safely.</p>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Fraud Detection</h3>
+                    <p>Banks analyzing transaction patterns to block stolen credit cards instantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Quiz -->
+        <div class="slide">
+            <h2>Test Your Knowledge</h2>
             <div class="quiz-box">
-                <h3>Quick Quiz: What language styles this presentation?</h3>
-                <button class="quiz-btn" onclick="checkAnswer(this, false)">Python</button>
-                <button class="quiz-btn" onclick="checkAnswer(this, true)">CSS</button>
-                <button class="quiz-btn" onclick="checkAnswer(this, false)">C++</button>
-                <p id="quiz-result" style="margin-top: 15px; font-weight: bold;"></p>
+                <h3>If you want to group your website users into distinct segments based on behavior, but you don't know what the segments are yet, which ML type should you use?</h3>
+                <div style="margin-top: 20px;">
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Supervised Learning</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, true)">Unsupervised Learning</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Reinforcement Learning</button>
+                </div>
+                <p id="quiz-result" style="margin-top: 20px; font-weight: bold; font-size: 1.2rem;"></p>
             </div>
         </div>
 
-        <!-- Slide 4: End -->
+        <!-- Slide 6: End -->
         <div class="slide">
-            <h1>Thank You!</h1>
-            <p>You can navigate this presentation using the on-screen buttons, or your keyboard's left and right arrows.</p>
+            <h1>The Future is Data-Driven</h1>
+            <p>Machine Learning isn't magic; it's math and data at scale.</p>
             <button class="btn" onclick="goToSlide(0)">Restart Presentation</button>
         </div>
 
     </div>
 
+    <!-- Navigation Controls -->
     <div class="controls">
         <button class="nav-btn" onclick="prevSlide()" title="Previous (Left Arrow)">❮</button>
         <button class="nav-btn" onclick="nextSlide()" title="Next (Right Arrow)">❯</button>
@@ -238,7 +284,6 @@
         const progressBar = document.getElementById('progress-bar');
 
         function updateSlides() {
-            // Update active class for slides
             slides.forEach((slide, index) => {
                 if (index === currentSlide) {
                     slide.classList.add('active');
@@ -271,7 +316,7 @@
             updateSlides();
         }
 
-        // Keyboard Navigation
+        // Keyboard Navigation (Arrows + Spacebar)
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') {
                 nextSlide();
@@ -280,7 +325,7 @@
             }
         });
 
-        // Quiz Logic for Slide 3
+        // Quiz Logic
         function checkAnswer(button, isCorrect) {
             const allButtons = button.parentElement.querySelectorAll('.quiz-btn');
             const resultText = document.getElementById('quiz-result');
@@ -288,17 +333,27 @@
             // Reset buttons
             allButtons.forEach(btn => {
                 btn.classList.remove('correct', 'wrong');
+                btn.style.pointerEvents = 'none'; // Lock answers after clicking
             });
 
             if (isCorrect) {
                 button.classList.add('correct');
-                resultText.textContent = "Correct! CSS handles the styling.";
+                resultText.textContent = "Correct! Because the data isn't labeled beforehand, it's Unsupervised Learning.";
                 resultText.style.color = "#10b981";
             } else {
                 button.classList.add('wrong');
-                resultText.textContent = "Oops, try again!";
+                resultText.textContent = "Incorrect. The right answer is Unsupervised Learning, used for finding hidden patterns in unlabeled data.";
                 resultText.style.color = "#ef4444";
             }
+            
+            // Re-enable buttons after 3 seconds for retry
+            setTimeout(() => {
+                allButtons.forEach(btn => {
+                    btn.classList.remove('correct', 'wrong');
+                    btn.style.pointerEvents = 'auto';
+                });
+                resultText.textContent = "";
+            }, 5000);
         }
 
         // Initialize progress bar
